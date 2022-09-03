@@ -1,3 +1,44 @@
+# Oracle Linux 8
+## install runtime
+
+```
+cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-\$basearch
+enabled=1
+gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+exclude=kubelet kubeadm kubectl
+EOF
+
+# permissive 모드로 SELinux 설정(효과적으로 비활성화)
+sudo setenforce 0
+sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+
+sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+
+sudo systemctl enable --now kubelet
+```
+## [컨테이너 런타임](https://kubernetes.io/ko/docs/setup/production-environment/container-runtimes/)
+### [Containerd](https://github.com/containerd/containerd)
+https://containerd.io/downloads/
+
+https://docs.docker.com/engine/install/centos/
+
+https://github.com/containerd/containerd/blob/main/docs/getting-started.md
+
+```
+ sudo yum install -y yum-utils
+ sudo yum-config-manager \
+    --add-repo \
+    https://download.docker.com/linux/centos/docker-ce.repo
+```
+```
+sudo yum install containerd.io
+```
+
+
 # Ubuntu 22
 ## [kubeadm, kubelet 및 kubectl 설치](https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/#kubeadm-kubelet-%EB%B0%8F-kubectl-%EC%84%A4%EC%B9%98)
 
@@ -95,3 +136,7 @@ sudo apt-get install containerd.io
 kubeadm init --pod-network-cidr=192.168.0.0/16
 ```
 
+```
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.24.1/manifests/tigera-operator.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.24.1/manifests/custom-resources.yaml
+```
