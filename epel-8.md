@@ -6,5 +6,5 @@ https://docs.fedoraproject.org/en-US/epel/
 Oracle Linux 8
 ```
 sudo dnf config-manager --set-enabled ol8_codeready_builder
-dnf install epel-release epel-next-release
+sudo dnf install epel-release epel-next-release
 ```
