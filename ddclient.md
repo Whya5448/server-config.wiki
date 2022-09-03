@@ -6,7 +6,8 @@ https://github.com/Whya5448/server-config/wiki/epel-8
 
 ```
 dnf install ddclient
-chown ddclient:ddclient ddclient.conf
+chown ddclient:ddclient /etc/ddclient.conf
+chmod 600 /etc/ddclient.conf
 systemctl enable ddclient
 systemctl start ddclient
 ```
