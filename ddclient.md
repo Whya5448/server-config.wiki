@@ -9,5 +9,3 @@ dnf install ddclient
 systemctl enable ddclient
 systemctl start ddclient
 ```
-
-SELinux 에 등록
