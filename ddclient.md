@@ -11,3 +11,5 @@ chmod 600 /etc/ddclient.conf
 systemctl enable ddclient
 systemctl start ddclient
 ```
+
+SELinux 에 등록
