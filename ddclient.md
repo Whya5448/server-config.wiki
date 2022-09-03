@@ -5,11 +5,12 @@ Oracle Linux 8
 https://github.com/Whya5448/server-config/wiki/epel-8
 
 ```
-dnf install ddclient
-systemctl enable ddclient
-systemctl start ddclient
+sudo dnf install ddclient
+sudo systemctl enable ddclient
+sudo systemctl start ddclient
 ```
 
+**/etc/ddclient.conf**
 ```
 use=web, web=locallhost.com
 
